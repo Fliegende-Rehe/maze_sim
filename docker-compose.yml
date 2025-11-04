@@ -1,0 +1,23 @@
+services:
+  demo-client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: demo-client
+    ports:
+      - "5555:5555"  # управление
+      - "5600:5600"      # телеметрия TCP/UDP
+      - "5600:5600/udp"      # телеметрия TCP/UDP
+    environment:
+      - CMD_HOST=host.docker.internal 
+      - CMD_PORT=5555
+
+      - TEL_HOST=0.0.0.0      
+      - TEL_PORT=5600
+      
+      - PROTO=tcp
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: python demo.py
